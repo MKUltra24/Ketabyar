@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کتاب‌یار | نمونه اولیه</title>
+<style>
+:root{
+  --teal:#2f5d62;--teal-d:#244a4e;--teal-l:#d9ecee;
+  --amber:#b7791f;--amber-l:#fff3d6;
+  --green:#5b6b2f;--green-l:#e3e8d3;
+  --red:#9b2c2c;--red-l:#fde8e8;
+  --bg:#fbfaf6;--card:#fff;--ink:#1b2b2e;--mut:#5d6f72;--line:#e3e0d6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,"Segoe UI",Tahoma,"DejaVu Sans",sans-serif;line-height:1.7;font-size:15px;padding-bottom:90px}
+a{color:var(--teal);text-decoration:none;cursor:pointer}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.demo-bar{background:#1b2b2e;color:#e8efef;font-size:13px;padding:6px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.demo-bar b{color:#ffd98a}
+.demo-bar select{background:#2c4145;border:1px solid #4a6367;color:#fff;border-radius:6px;padding:2px 8px}
+.demo-bar button{background:transparent;border:1px solid #4a6367;color:#e8efef;border-radius:6px;padding:2px 10px;cursor:pointer}
+.demo-bar .sp{flex:1}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--teal);margin-inline-end:16px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--teal);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;inset:7px 8px;border:2px solid #fff;border-radius:2px}
+.nav-link{padding:6px 12px;border-radius:8px;color:var(--ink);position:relative}
+.nav-link.on{background:var(--teal-l);color:var(--teal-d);font-weight:700}
+.nav-sp{flex:1}
+.badge-n{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 7px;margin-inline-start:4px}
+.me{font-size:13px;color:var(--mut)}
+.container{max-width:1100px;margin:22px auto;padding:0 16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}
+.muted{color:var(--mut)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.btn{border:0;border-radius:10px;padding:9px 18px;cursor:pointer;font-weight:700;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-d)}
+.btn.sec{background:var(--teal-l);color:var(--teal-d)}
+.btn.amb{background:var(--amber);color:#fff}
+.btn.red{background:var(--red-l);color:var(--red)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn:disabled{background:#cfd6d6;color:#fff;cursor:not-allowed}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1px solid #cdd5d5;border-radius:10px;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus,.search input:focus{outline:2px solid var(--teal-l);border-color:var(--teal)}
+.field label.rd{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 18px;font-size:15px;color:var(--ink);cursor:pointer}
+.field label.rd input{width:auto;margin:0;accent-color:var(--teal)}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.hero{background:linear-gradient(135deg,var(--teal) 0%,#3d7a80 100%);color:#fff;border-radius:18px;padding:28px 24px;margin-bottom:18px}
+.hero p{margin:0 0 16px;opacity:.9}
+.search{display:flex;gap:8px}
+.search input{flex:1;border:0;border-radius:12px;padding:12px 16px;font-size:16px;color:var(--ink);background:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border:1px solid #cdd5d5;background:#fff;border-radius:20px;padding:4px 14px;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.filters select{border:1px solid #cdd5d5;border-radius:10px;padding:5px 10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.bk{padding:0;overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.bk:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.cover{height:120px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:17px;line-height:1.4}
+.bk-b{padding:12px 14px 14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{font-size:12px;padding:1px 10px;border-radius:12px;background:var(--teal-l);color:var(--teal-d)}
+.tag.a{background:var(--amber-l);color:#8a5a12}.tag.g{background:var(--green-l);color:var(--green)}
+.st{font-size:12px;padding:2px 10px;border-radius:12px;font-weight:700}
+.st.ok{background:var(--green-l);color:var(--green)}.st.wait{background:var(--amber-l);color:#8a5a12}
+.st.use{background:var(--teal-l);color:var(--teal-d)}.st.no{background:var(--red-l);color:var(--red)}
+.st.done{background:#e8e8e8;color:#555}
+.detail{display:grid;grid-template-columns:260px 1fr;gap:22px}
+@media(max-width:760px){.detail{grid-template-columns:1fr}.detail .cover.big{height:150px}}
+.cover.big{height:340px;border-radius:14px;font-size:22px;padding:18px}
+table.info{width:100%;border-collapse:collapse}
+table.info td{padding:7px 0;border-bottom:1px solid var(--line)}
+table.info td:first-child{color:var(--mut);width:120px}
+.owner{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px;margin:14px 0}
+.av{width:42px;height:42px;border-radius:50%;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer}
+.tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dash{display:grid;grid-template-columns:1fr 300px;gap:18px}
+@media(max-width:860px){.dash{grid-template-columns:1fr}}
+.req{margin-bottom:14px}
+.req-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.stepper{display:flex;margin:14px 0 8px}
+.stp{flex:1;text-align:center;font-size:12px;color:var(--mut);position:relative}
+.stp:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#dfe5e5;margin:0 auto 4px;position:relative;z-index:1}
+.stp:after{content:"";position:absolute;top:9px;right:-50%;width:100%;height:2px;background:#dfe5e5}
+.stp:first-child:after{display:none}
+.stp.done:before{background:var(--teal)}.stp.done:after{background:var(--teal)}
+.stp.cur:before{background:var(--amber);box-shadow:0 0 0 4px var(--amber-l)}
+.stp.cur:after{background:var(--teal)}
+.stp.done,.stp.cur{color:var(--ink);font-weight:700}
+.note{background:var(--amber-l);border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0}
+.note.g{background:var(--green-l)}.note.r{background:var(--red-l);color:var(--red)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stars button{background:none;border:0;font-size:24px;cursor:pointer;color:#d1a53b;padding:0 2px}
+.notif{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.notif.new{font-weight:700}
+.notif.new:before{content:"● ";color:var(--red)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.modal-bg{position:fixed;inset:0;background:rgba(20,35,38,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:22px;max-width:460px;width:100%}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--teal-d);color:#fff;padding:10px 20px;border-radius:12px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.auth{max-width:430px;margin:30px auto}
+.guide{position:fixed;bottom:12px;inset-inline-end:12px;width:310px;max-width:calc(100vw - 24px);background:#fff;border:2px solid var(--amber);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.15);z-index:40;font-size:13px}
+.guide-h{background:var(--amber);color:#fff;padding:7px 12px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700}
+.guide-b{padding:10px 14px}
+.guide ol{margin:8px 0 0;padding-inline-start:20px}
+.guide li{color:var(--mut)}.guide li.ok{color:var(--green);text-decoration:line-through}
+.guide li.now{color:var(--ink);font-weight:700}
+.hint{background:var(--amber-l);border-radius:8px;padding:6px 10px}
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBar"></div>
+<nav><div class="nav-in" id="nav"></div></nav>
+<div class="container" id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<div class="guide" id="guide"></div>
+
+<script>
+/* ============ داده‌های نمونه (شبیه‌سازی پایگاه داده) ============ */
+const fa = n => Number(n).toLocaleString('fa-IR', {useGrouping:false});
+const fmtDate = d => new Date(d).toLocaleDateString('fa-IR', {year:'numeric', month:'long', day:'numeric'});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').toLowerCase();
+const COLORS = [['#2f5d62','#4f8a90'],['#b7791f','#d9a441'],['#5b6b2f','#8aa04a'],['#8a4b2f','#c47a52'],['#44577a','#6f86b5'],['#7a3f63','#b0689a']];
+
+function seed(){
+  return {
+    users:{
+      sara:{id:'sara',name:'سارا احمدی',city:'تهران',uni:'دانشگاه تهران',rating:4.5,count:6,phone:'۰۹۱۲‑۰۰۰‑۰۰۰۱'},
+      ali:{id:'ali',name:'علی رضایی',city:'تهران',uni:'دانشگاه تهران',rating:4.8,count:14,phone:'۰۹۱۲‑۰۰۰‑۰۰۰۲'},
+      neda:{id:'neda',name:'ندا کریمی',city:'تهران',uni:'دانشگاه شریف',rating:4.2,count:5,phone:'۰۹۱۲‑۰۰۰‑۰۰۰۳'},
+      reza:{id:'reza',name:'رضا محمدی',city:'اصفهان',uni:'دانشگاه اصفهان',rating:4.6,count:9,phone:'۰۹۱۲‑۰۰۰‑۰۰۰۴'}
+    },
+    books:[
+      {id:'b1',title:'مهندسی نرم‌افزار',author:'ایان سامروویل',type:'درسی',course:'مهندسی نرم‌افزار',cond:'خوب',mode:'امانت',maxDays:30,owner:'ali',city:'تهران',status:'موجود',c:0,note:'کمی خط‌خوردگی با مداد در چند فصل.'},
+      {id:'b2',title:'ساختمان داده‌ها و الگوریتم‌ها',author:'توماس کورمن و همکاران',type:'درسی',course:'ساختمان داده',cond:'عالی',mode:'امانت',maxDays:30,owner:'neda',city:'تهران',status:'موجود',c:3,note:''},
+      {id:'b3',title:'حسابان و ریاضی عمومی ۱',author:'جیمز استوارت',type:'درسی',course:'ریاضی عمومی ۱',cond:'متوسط',mode:'تبادل',maxDays:0,owner:'reza',city:'اصفهان',status:'موجود',c:4,note:'مایل به تبادل با کتاب ریاضی عمومی ۲.'},
+      {id:'b4',title:'فیزیک پایه ۱',author:'دیوید هالیدی',type:'درسی',course:'فیزیک پایه ۱',cond:'خوب',mode:'اهدا',maxDays:0,owner:'neda',city:'تهران',status:'موجود',c:2,note:''},
+      {id:'b5',title:'صد سال تنهایی',author:'گابریل گارسیا مارکز',type:'غیردرسی',course:'',cond:'خوب',mode:'امانت',maxDays:21,owner:'reza',city:'اصفهان',status:'موجود',c:5,note:''},
+      {id:'b6',title:'عادت‌های اتمی',author:'جیمز کلیر',type:'غیردرسی',course:'',cond:'عالی',mode:'تبادل',maxDays:0,owner:'sara',city:'تهران',status:'موجود',c:1,note:''},
+      {id:'b7',title:'کیمیاگر',author:'پائولو کوئیلو',type:'غیردرسی',course:'',cond:'خوب',mode:'امانت',maxDays:14,owner:'ali',city:'تهران',status:'موجود',c:5,note:''},
+      {id:'b8',title:'شبکه‌های کامپیوتری',author:'اندرو تننباوم',type:'درسی',course:'شبکه‌های کامپیوتری',cond:'خوب',mode:'امانت',maxDays:30,owner:'ali',city:'تهران',status:'موجود',c:0,note:''}
+    ],
+    requests:[], notifs:[], ratings:[], seq:1
+  };
+}
+let S = seed(), me = null, step = 0, guideOpen = window.innerWidth > 760, dashTab = null;
+let F = {q:'', type:'همه', mode:'همه', city:'همه'};
+
+/* ============ راهنمای سناریو ============ */
+const STEPS = [
+  ['ورود به سیستم','در صفحه ورود روی «ورود» بزنید (اطلاعات نمونه پر شده‌اند).'],
+  ['جستجوی کتاب','در کادر جستجو عبارت «نرم‌افزار» را بنویسید.'],
+  ['مشاهده جزئیات','روی کتاب «مهندسی نرم‌افزار» کلیک کنید.'],
+  ['ارسال درخواست امانت','دکمه «درخواست امانت» را بزنید و مدت امانت را انتخاب کنید.'],
+  ['پذیرش توسط مالک','از نوار بالا حالت نمایش را روی «علی (صاحب کتاب)» بگذارید و در داشبورد درخواست را بپذیرید.'],
+  ['ثبت تحویل کتاب','پس از دیدار حضوری، «ثبت تحویل کتاب» را بزنید.'],
+  ['ثبت بازگشت کتاب','پس از پایان مدت، «ثبت بازگشت کتاب» را بزنید.'],
+  ['امتیازدهی','به طرف مقابل امتیاز بدهید.']
+];
+function advance(n){ if(step===n){ step=n+1; renderGuide(); } }
+function renderGuide(){
+  const g = document.getElementById('guide');
+  const done = step >= STEPS.length;
+  g.innerHTML = `<div class="guide-h" onclick="guideOpen=!guideOpen;renderGuide()"><span>🧭 راهنمای سناریوی نمونه</span><span>${guideOpen?'▾':'▴'}</span></div>` +
+    (guideOpen ? `<div class="guide-b">` +
+      (done ? `<div class="hint">🎉 سناریوی کامل امانت کتاب به پایان رسید.</div>` :
+              `<div class="hint"><b>مرحله ${fa(step+1)}:</b> ${STEPS[step][1]}</div>`) +
+      `<ol>${STEPS.map((s,i)=>`<li class="${i<step?'ok':i===step?'now':''}">${s[0]}</li>`).join('')}</ol></div>` : '');
+}
+
+/* ============ ابزارها ============ */
+function toast(t){
+  const el = document.getElementById('toast');
+  el.innerHTML = `<div class="toast">${t}</div>`;
+  setTimeout(()=>{ el.innerHTML=''; }, 2600);
+}
+function notify(to, text){ S.notifs.unshift({to, text, read:false}); }
+const bookOf = id => S.books.find(b=>b.id===id);
+const user = id => S.users[id];
+const initial = n => esc(n.trim()[0]);
+function statusTag(st){
+  const m = {'موجود':'ok','درخواست‌شده':'wait','در امانت':'use','واگذار شد':'done'};
+  return `<span class="st ${m[st]||'ok'}">${st}</span>`;
+}
+function stars(r){ return '★'.repeat(Math.round(r)) + '☆'.repeat(5-Math.round(r)); }
+function unreadCount(){ return me ? S.notifs.filter(n=>n.to===me&&!n.read).length : 0; }
+
+/* ============ نوار دمو و ناوبری ============ */
+function renderChrome(){
+  const bar = document.getElementById('demoBar');
+  bar.innerHTML = `<b>نمونه اولیه (Demo)</b><span>داده‌ها نمایشی و فقط در مرورگر ذخیره می‌شوند.</span><span class="sp"></span>` +
+    (me ? `<span>حالت نمایش:
+      <select onchange="switchUser(this.value)">
+        <option value="sara" ${me==='sara'?'selected':''}>سارا (امانت‌گیرنده)</option>
+        <option value="ali" ${me==='ali'?'selected':''}>علی (صاحب کتاب)</option>
+      </select></span>` : '') +
+    `<button onclick="resetDemo()">بازنشانی دمو</button>`;
+  const nav = document.getElementById('nav');
+  const h = location.hash || '';
+  const on = k => h.startsWith('#/'+k) ? 'on' : '';
+  if(!me){
+    nav.innerHTML = `<span class="logo"><i></i>کتاب‌یار</span><span class="nav-sp"></span><span class="me">ورود / ثبت‌نام</span>`;
+    return;
+  }
+  const n = unreadCount();
+  nav.innerHTML = `<span class="logo"><i></i>کتاب‌یار</span>
+    <a class="nav-link ${on('home')||on('book')}" href="#/home">صفحه اصلی</a>
+    <a class="nav-link ${on('add')}" href="#/add">افزودن کتاب</a>
+    <a class="nav-link ${on('dashboard')}" href="#/dashboard">داشبورد${n?`<span class="badge-n">${fa(n)}</span>`:''}</a>
+    <span class="nav-sp"></span>
+    <span class="me">${esc(user(me).name)}</span>
+    <a class="nav-link" onclick="logout()">خروج</a>`;
+}
+function switchUser(u){
+  me = u; dashTab = null;
+  renderChrome(); route();
+}
+function logout(){ me=null; location.hash='#/login'; }
+function resetDemo(){
+  S = seed(); me=null; step=0; dashTab=null; F={q:'',type:'همه',mode:'همه',city:'همه'};
+  location.hash='#/login'; route(); renderGuide();
+}
+
+/* ============ مسیریابی ============ */
+function route(){
+  let h = location.hash || '#/login';
+  if(!me && h!=='#/login'){ location.hash='#/login'; return; }
+  if(me && h==='#/login'){ location.hash='#/home'; return; }
+  const app = document.getElementById('app');
+  if(h==='#/login') app.innerHTML = pageLogin();
+  else if(h==='#/home') app.innerHTML = pageHome();
+  else if(h.startsWith('#/book/')) app.innerHTML = pageBook(h.split('/')[2]);
+  else if(h==='#/add') app.innerHTML = pageAdd();
+  else if(h==='#/dashboard') { app.innerHTML = pageDashboard(); S.notifs.forEach(n=>{ if(n.to===me) n.read=true; }); }
+  else app.innerHTML = '<div class="empty">صفحه پیدا نشد.</div>';
+  renderChrome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+/* ============ صفحه ۱: ورود / ثبت‌نام ============ */
+let authTab = 'login';
+function pageLogin(){
+  return `<div class="auth card">
+    <h1 style="text-align:center">به کتاب‌یار خوش آمدید</h1>
+    <p class="muted" style="text-align:center;margin-top:0">کتاب‌هایتان را امانت بدهید، تبادل کنید یا پیدا کنید.</p>
+    <div class="tabs" style="justify-content:center">
+      <div class="tab ${authTab==='login'?'on':''}" onclick="authTab='login';route()">ورود</div>
+      <div class="tab ${authTab==='reg'?'on':''}" onclick="authTab='reg';route()">ثبت‌نام</div>
+    </div>
+    ${authTab==='reg' ? `<div class="field"><label>نام و نام خانوادگی</label><input value="سارا احمدی"></div>
+      <div class="field"><label>شهر</label><select><option>تهران</option><option>اصفهان</option><option>شیراز</option></select></div>` : ''}
+    <div class="field"><label>ایمیل</label><input type="email" value="sara@example.com"></div>
+    <div class="field"><label>رمز عبور</label><input type="password" value="12345678"></div>
+    <button class="btn" style="width:100%" onclick="doLogin()">${authTab==='login'?'ورود':'ساخت حساب'}</button>
+    <p class="muted small" style="margin-bottom:0">در نمونه اولیه، ورود با کاربر نمونه «سارا احمدی» انجام می‌شود.</p>
+  </div>`;
+}
+function doLogin(){ me='sara'; advance(0); location.hash='#/home'; }
+
+/* ============ صفحه ۲: صفحه اصلی و جستجو ============ */
+function filtered(){
+  const q = norm(F.q.trim());
+  return S.books.filter(b=>{
+    if(F.type!=='همه' && b.type!==F.type) return false;
+    if(F.mode!=='همه' && b.mode!==F.mode) return false;
+    if(F.city!=='همه' && b.city!==F.city) return false;
+    if(q && !norm(b.title+' '+b.author+' '+b.course).includes(q)) return false;
+    return true;
+  });
+}
+function bookCard(b){
+  const o = user(b.owner), [c1,c2] = COLORS[b.c%COLORS.length];
+  return `<div class="card bk" onclick="location.hash='#/book/${b.id}'">
+    <div class="cover" style="background:linear-gradient(135deg,${c1},${c2})">${esc(b.title)}</div>
+    <div class="bk-b">
+      <div class="small muted">${esc(b.author)}</div>
+      <div class="tags"><span class="tag">${b.type}</span><span class="tag a">${b.mode}</span><span class="tag g">${esc(b.city)}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        ${statusTag(b.status)}<span class="small muted">${esc(o.name)} · ★ ${fa(o.rating.toFixed(1))}</span>
+      </div>
+    </div></div>`;
+}
+function results(){
+  const list = filtered();
+  return `<div class="small muted" style="margin-bottom:10px">${fa(list.length)} کتاب پیدا شد</div>` +
+    (list.length ? `<div class="grid">${list.map(bookCard).join('')}</div>` : `<div class="empty">کتابی با این مشخصات پیدا نشد.</div>`);
+}
+function pageHome(){
+  const chip = (k,v)=>`<span class="chip ${F[k]===v?'on':''}" onclick="setF('${k}','${v}')">${v}</span>`;
+  const cities = ['همه','تهران','اصفهان','شیراز'];
+  return `<div class="hero"><h1>کتاب مورد نیازتان را پیدا کنید</h1>
+    <p>کتاب‌های درسی و غیردرسی را امانت بگیرید یا با دیگران تبادل کنید.</p>
+    <div class="search"><input id="q" placeholder="جستجوی عنوان، نویسنده یا نام درس…" value="${esc(F.q)}" oninput="onSearch(this.value)"></div></div>
+    <div class="filters"><span class="muted">نوع:</span>${chip('type','همه')}${chip('type','درسی')}${chip('type','غیردرسی')}
+      <span class="muted" style="margin-inline-start:10px">روش:</span>
+      <select onchange="setF('mode',this.value)">${['همه','امانت','تبادل','اهدا'].map(m=>`<option ${F.mode===m?'selected':''}>${m}</option>`).join('')}</select>
+      <span class="muted">شهر:</span>
+      <select onchange="setF('city',this.value)">${cities.map(m=>`<option ${F.city===m?'selected':''}>${m}</option>`).join('')}</select></div>
+    <div id="results">${results()}</div>`;
+}
+function onSearch(v){
+  F.q = v;
+  document.getElementById('results').innerHTML = results();
+  if(norm(v).includes('نرم')) advance(1);
+}
+function setF(k,v){ F[k]=v; route(); }
+
+/* ============ صفحه ۳: جزئیات کتاب ============ */
+function pageBook(id){
+  const b = bookOf(id); if(!b) return '<div class="empty">کتاب پیدا نشد.</div>';
+  if(id==='b1') advance(2);
+  const o = user(b.owner), [c1,c2] = COLORS[b.c%COLORS.length];
+  const mine = b.owner===me;
+  const verb = b.mode==='امانت'?'درخواست امانت':b.mode==='تبادل'?'پیشنهاد تبادل':'درخواست دریافت';
+  return `<p><a onclick="history.back()">← بازگشت به نتایج</a></p>
+  <div class="detail">
+    <div class="cover big" style="background:linear-gradient(135deg,${c1},${c2})">${esc(b.title)}</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><h1>${esc(b.title)}</h1><span>${statusTag(b.status)}</span></div>
+      <div class="muted">${esc(b.author)}</div>
+      <div class="tags"><span class="tag">${b.type}</span><span class="tag a">${b.mode}</span><span class="tag g">${esc(b.city)}</span></div>
+      <table class="info">
+        ${b.course?`<tr><td>درس مرتبط</td><td>${esc(b.course)}</td></tr>`:''}
+        <tr><td>وضعیت ظاهری</td><td>${b.cond}</td></tr>
+        <tr><td>روش واگذاری</td><td>${b.mode}</td></tr>
+        ${b.mode==='امانت'?`<tr><td>حداکثر مدت امانت</td><td>${fa(b.maxDays)} روز</td></tr>`:''}
+        <tr><td>توضیحات مالک</td><td>${b.note?esc(b.note):'—'}</td></tr>
+      </table>
+      <div class="owner"><div class="av">${initial(o.name)}</div>
+        <div><b>${esc(o.name)}</b><div class="small muted">${esc(o.uni)} · ${fa(o.count)} امانت موفق</div>
+        <div class="small" style="color:#b88a1e">${stars(o.rating)} <span class="muted">(${fa(o.rating.toFixed(1))})</span></div></div></div>
+      ${mine ? `<div class="note g">این کتاب متعلق به شماست.</div>` :
+        `<button class="btn" ${b.status!=='موجود'?'disabled':''} onclick="openRequest('${b.id}')">${verb}</button>
+         ${b.status!=='موجود'?`<span class="small muted" style="margin-inline-start:10px">این کتاب فعلاً در دسترس نیست.</span>`:''}
+         <p class="small muted" style="margin-bottom:0">اطلاعات تماس مالک پس از پذیرش درخواست نمایش داده می‌شود.</p>`}
+    </div></div>`;
+}
+
+/* ============ درخواست امانت / تبادل ============ */
+function openRequest(id){
+  const b = bookOf(id);
+  let extra = '';
+  if(b.mode==='امانت'){
+    const opts = [7,14,30].filter(d=>d<=b.maxDays);
+    if(!opts.includes(b.maxDays)) opts.push(b.maxDays);
+    extra = `<div class="field"><label>مدت امانت</label><select id="rDays">${opts.map(d=>`<option value="${d}" ${d===opts[opts.length-1]?'selected':''}>${fa(d)} روز</option>`).join('')}</select></div>`;
+  } else if(b.mode==='تبادل'){
+    const mine = S.books.filter(x=>x.owner===me && x.status==='موجود');
+    extra = mine.length
+      ? `<div class="field"><label>کتابی که پیشنهاد می‌دهید</label><select id="rOffer">${mine.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></div>`
+      : `<div class="note r">برای تبادل ابتدا باید یک کتاب ثبت کنید.</div>`;
+  }
+  const blocked = b.mode==='تبادل' && !S.books.some(x=>x.owner===me && x.status==='موجود');
+  document.getElementById('modal').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h2>${b.mode==='امانت'?'درخواست امانت':b.mode==='تبادل'?'پیشنهاد تبادل':'درخواست دریافت'}: ${esc(b.title)}</h2>
+    ${extra}
+    <div class="field"><label>پیام برای مالک (اختیاری)</label><textarea id="rMsg" rows="3">سلام، برای ترم جاری به این کتاب نیاز دارم. ممنون می‌شوم.</textarea></div>
+    <div class="acts"><button class="btn" ${blocked?'disabled':''} onclick="sendRequest('${b.id}')">ارسال درخواست</button><button class="btn sec" onclick="closeModal()">انصراف</button></div>
+  </div></div>`;
+}
+function closeModal(){ document.getElementById('modal').innerHTML=''; }
+function sendRequest(id){
+  const b = bookOf(id);
+  const days = b.mode==='امانت' ? Number(document.getElementById('rDays').value) : 0;
+  const offer = b.mode==='تبادل' ? document.getElementById('rOffer').value : null;
+  const msg = document.getElementById('rMsg').value;
+  const r = {id:'r'+(S.seq++), bookId:id, from:me, to:b.owner, kind:b.mode, days, offer, msg, status:'pending', due:null};
+  S.requests.push(r);
+  b.status = 'درخواست‌شده';
+  notify(b.owner, `${user(me).name} برای کتاب «${b.title}» درخواست ${b.mode} فرستاد.`);
+  closeModal();
+  toast('✔ درخواست شما ارسال شد.');
+  if(id==='b1') advance(3);
+  location.hash = '#/dashboard';
+}
+
+/* ============ صفحه ۴: افزودن کتاب ============ */
+let addType = 'درسی', addMode = 'امانت';
+function pageAdd(){
+  const rad = (name,val,cur,fn)=>`<label class="rd"><input type="radio" name="${name}" ${cur===val?'checked':''} onchange="${fn}('${val}')"> ${val}</label>`;
+  return `<div class="card" style="max-width:640px;margin:auto"><h1>افزودن کتاب جدید</h1>
+    <p class="muted" style="margin-top:0">کتابی را که می‌خواهید امانت بدهید، تبادل کنید یا اهدا کنید ثبت کنید.</p>
+    <div class="field"><label>عنوان کتاب *</label><input id="aTitle" placeholder="مثلاً: مبانی برق ۱"></div>
+    <div class="field"><label>نویسنده</label><input id="aAuthor"></div>
+    <div class="field"><label>نوع کتاب</label><div>${rad('t','درسی',addType,'setAddType')}${rad('t','غیردرسی',addType,'setAddType')}</div></div>
+    ${addType==='درسی'?`<div class="field"><label>نام درس</label><input id="aCourse"></div>`:''}
+    <div class="row">
+      <div class="field"><label>وضعیت ظاهری</label><select id="aCond"><option>عالی</option><option selected>خوب</option><option>متوسط</option></select></div>
+      <div class="field"><label>شهر</label><select id="aCity"><option>تهران</option><option>اصفهان</option><option>شیراز</option></select></div>
+    </div>
+    <div class="field"><label>روش واگذاری</label><div>${rad('m','امانت',addMode,'setAddMode')}${rad('m','تبادل',addMode,'setAddMode')}${rad('m','اهدا',addMode,'setAddMode')}</div></div>
+    ${addMode==='امانت'?`<div class="field"><label>حداکثر مدت امانت</label><select id="aDays"><option value="14">۱۴ روز</option><option value="21">۲۱ روز</option><option value="30" selected>۳۰ روز</option></select></div>`:''}
+    <div class="field"><label>توضیحات</label><textarea id="aNote" rows="2"></textarea></div>
+    <div class="acts"><button class="btn" onclick="addBook()">ثبت کتاب</button><button class="btn sec" onclick="location.hash='#/home'">انصراف</button></div></div>`;
+}
+function setAddType(v){ addType=v; keepForm(); }
+function setAddMode(v){ addMode=v; keepForm(); }
+function keepForm(){
+  const t = document.getElementById('aTitle')?.value||'', a = document.getElementById('aAuthor')?.value||'';
+  route();
+  document.getElementById('aTitle').value=t; document.getElementById('aAuthor').value=a;
+}
+function addBook(){
+  const title = document.getElementById('aTitle').value.trim();
+  if(!title){ toast('⚠ عنوان کتاب را وارد کنید.'); return; }
+  S.books.unshift({
+    id:'b'+(100+S.seq++), title, author:document.getElementById('aAuthor').value.trim()||'نامشخص',
+    type:addType, course:document.getElementById('aCourse')?.value||'', cond:document.getElementById('aCond').value,
+    mode:addMode, maxDays: addMode==='امانت' ? Number(document.getElementById('aDays').value) : 0,
+    owner:me, city:document.getElementById('aCity').value, status:'موجود', c:Math.floor(Math.random()*6),
+    note:document.getElementById('aNote').value.trim()
+  });
+  toast('✔ کتاب با موفقیت ثبت شد.');
+  dashTab = 'books';
+  location.hash = '#/dashboard';
+}
+
+/* ============ صفحه ۵: داشبورد ============ */
+function labels(r){
+  return r.kind==='امانت' ? ['درخواست','پذیرش','در امانت','بازگشت'] : ['درخواست','پذیرش','تحویل'];
+}
+function stepIndex(r){
+  return {pending:0, approved:1, borrowed:2, returned:3, done:2}[r.status];
+}
+function statusBadge(r){
+  const m = {pending:['wait','در انتظار پاسخ'], approved:['wait','پذیرفته‌شده؛ منتظر تحویل'], borrowed:['use','در حال امانت'],
+             returned:['ok','بازگردانده‌شد'], done:['ok','تحویل انجام شد'], rejected:['no','رد شد']};
+  return `<span class="st ${m[r.status][0]}">${m[r.status][1]}</span>`;
+}
+function reqCard(r, role){
+  const b = bookOf(r.bookId), other = user(role==='owner'?r.from:r.to);
+  const L = labels(r), idx = stepIndex(r), fin = r.status==='returned' || r.status==='done';
+  let html = `<div class="card req"><div class="req-h"><div><h3><a onclick="location.hash='#/book/${b.id}'">${esc(b.title)}</a></h3>
+    <div class="small muted">${role==='owner'?'درخواست‌دهنده':'صاحب کتاب'}: ${esc(other.name)} · ★ ${fa(other.rating.toFixed(1))} · ${r.kind}${r.days?` · ${fa(r.days)} روز`:''}</div></div>${statusBadge(r)}</div>`;
+  if(r.status==='rejected'){
+    html += `<div class="note r">این درخواست توسط مالک رد شد.</div>`;
+  } else {
+    html += `<div class="stepper">${L.map((t,i)=>`<div class="stp ${fin||i<idx?'done':i===idx?'cur':''}">${t}</div>`).join('')}</div>`;
+  }
+  if(r.msg && role==='owner' && r.status==='pending') html += `<div class="note">پیام: «${esc(r.msg)}»</div>`;
+  if(r.offer) html += `<div class="small muted">کتاب پیشنهادی برای تبادل: «${esc(bookOf(r.offer).title)}»</div>`;
+  if(r.status==='approved') html += `<div class="note g">📞 اطلاعات تماس ${esc(other.name)}: ${other.phone}<br>محل پیشنهادی تحویل: ورودی دانشکده (حضوری)</div>`;
+  if(r.status==='borrowed') html += `<div class="note">📅 سررسید بازگشت: <b>${fmtDate(r.due)}</b> — یادآوری قبل از سررسید برای هر دو طرف ارسال می‌شود.</div>`;
+  let acts = '';
+  if(role==='owner'){
+    if(r.status==='pending') acts = `<button class="btn" onclick="decide('${r.id}',true)">پذیرش درخواست</button><button class="btn red" onclick="decide('${r.id}',false)">رد درخواست</button>`;
+    if(r.status==='approved') acts = `<button class="btn amb" onclick="deliver('${r.id}')">ثبت تحویل کتاب</button>`;
+    if(r.status==='borrowed') acts = `<button class="btn amb" onclick="giveBack('${r.id}')">ثبت بازگشت کتاب</button>`;
+  }
+  if(fin){
+    const done = S.ratings.find(x=>x.reqId===r.id && x.from===me);
+    acts += done ? `<span class="small muted">✔ امتیاز شما به ${esc(other.name)}: ${fa(done.v)} از ${fa(5)}</span>`
+      : `<span class="small">امتیاز شما به ${esc(other.name)}:</span><span class="stars">${[1,2,3,4,5].map(v=>`<button title="${fa(v)}" onclick="rate('${r.id}',${v})">★</button>`).join('')}</span>`;
+  }
+  if(acts) html += `<div class="acts">${acts}</div>`;
+  return html + `</div>`;
+}
+function pageDashboard(){
+  const incoming = S.requests.filter(r=>r.to===me).reverse();
+  const outgoing = S.requests.filter(r=>r.from===me).reverse();
+  const myBooks = S.books.filter(b=>b.owner===me);
+  if(!dashTab) dashTab = incoming.some(r=>r.status==='pending') ? 'in' : 'out';
+  const tab = (k,t,n)=>`<div class="tab ${dashTab===k?'on':''}" onclick="dashTab='${k}';route()">${t} (${fa(n)})</div>`;
+  let body = '';
+  if(dashTab==='in') body = incoming.length ? incoming.map(r=>reqCard(r,'owner')).join('') : `<div class="card empty">درخواستی برای کتاب‌های شما ثبت نشده است.</div>`;
+  if(dashTab==='out') body = outgoing.length ? outgoing.map(r=>reqCard(r,'req')).join('') : `<div class="card empty">هنوز درخواستی نفرستاده‌اید. از صفحه اصلی کتاب مورد نظر را پیدا کنید.</div>`;
+  if(dashTab==='books') body = `<div class="grid">${myBooks.map(bookCard).join('')}</div>` || '';
+  const notes = S.notifs.filter(n=>n.to===me);
+  return `<h1>داشبورد ${esc(user(me).name)}</h1>
+  <p class="muted" style="margin-top:0">پیگیری درخواست‌ها، امانت‌ها و کتاب‌های شما</p>
+  <div class="dash"><div>
+    <div class="tabs">${tab('out','درخواست‌های من',outgoing.length)}${tab('in','درخواست‌های دریافتی',incoming.length)}${tab('books','کتاب‌های من',myBooks.length)}</div>
+    ${body}</div>
+    <div><div class="card"><h3>اعلان‌ها</h3>
+      ${notes.length ? notes.slice(0,8).map(n=>`<div class="notif ${n.read?'':'new'}">${esc(n.text)}</div>`).join('') : '<div class="small muted">اعلانی وجود ندارد.</div>'}
+    </div>
+    <div class="card" style="margin-top:14px"><h3>امتیاز شما</h3>
+      <div style="color:#b88a1e;font-size:20px">${stars(user(me).rating)}</div>
+      <div class="small muted">${fa(user(me).rating.toFixed(1))} از ${fa(5)} · ${fa(user(me).count)} امانت</div></div></div></div>`;
+}
+
+/* ============ عملیات روی درخواست‌ها ============ */
+function decide(id, ok){
+  const r = S.requests.find(x=>x.id===id), b = bookOf(r.bookId);
+  if(ok){
+    r.status='approved';
+    notify(r.from, `${user(me).name} درخواست شما برای «${b.title}» را پذیرفت. اطلاعات تماس را در داشبورد ببینید.`);
+    toast('✔ درخواست پذیرفته شد.');
+    if(r.bookId==='b1') advance(4);
+  } else {
+    r.status='rejected'; b.status='موجود';
+    notify(r.from, `${user(me).name} درخواست شما برای «${b.title}» را رد کرد.`);
+    toast('درخواست رد شد.');
+  }
+  route();
+}
+function deliver(id){
+  const r = S.requests.find(x=>x.id===id), b = bookOf(r.bookId);
+  if(r.kind==='امانت'){
+    r.status='borrowed'; b.status='در امانت';
+    const d = new Date(); d.setDate(d.getDate()+r.days); r.due = d.toISOString();
+    notify(r.from, `تحویل «${b.title}» ثبت شد. سررسید بازگشت: ${fmtDate(r.due)}`);
+  } else {
+    r.status='done'; b.status='واگذار شد';
+    if(r.offer) bookOf(r.offer).status='واگذار شد';
+    notify(r.from, `تحویل «${b.title}» ثبت شد.`);
+  }
+  toast('✔ تحویل کتاب ثبت شد.');
+  if(r.bookId==='b1') advance(5);
+  route();
+}
+function giveBack(id){
+  const r = S.requests.find(x=>x.id===id), b = bookOf(r.bookId);
+  r.status='returned'; b.status='موجود';
+  notify(r.from, `بازگشت «${b.title}» ثبت شد. لطفاً به مالک امتیاز بدهید.`);
+  toast('✔ بازگشت کتاب ثبت شد و کتاب دوباره موجود است.');
+  if(r.bookId==='b1') advance(6);
+  route();
+}
+function rate(id, v){
+  const r = S.requests.find(x=>x.id===id);
+  const to = me===r.to ? r.from : r.to, u = user(to);
+  S.ratings.push({reqId:id, from:me, to, v});
+  u.rating = (u.rating*u.count + v)/(u.count+1); u.count++;
+  notify(to, `${user(me).name} به شما امتیاز ${fa(v)} از ${fa(5)} داد.`);
+  toast('✔ امتیاز ثبت شد. سپاس!');
+  if(r.bookId==='b1') advance(7);
+  route();
+}
+
+/* ============ شروع ============ */
+if(!location.hash) location.hash = '#/login';
+renderChrome(); renderGuide(); route();
+</script>
+</body>
+</html>

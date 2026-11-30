@@ -1,0 +1,14 @@
+Student Name:
+نام و نام خانوادگی: [اینجا بنویسید]
+
+Student ID:
+شماره دانشجویی: [اینجا بنویسید]
+
+Project Name:
+نام پروژه: کتاب‌یار (KetabYar) - پلتفرم تبادل و امانت کتاب‌های درسی و غیردرسی
+
+GitHub Repository:
+https://github.com/MKUltra24/Ketabyar.git
+
+Demo Link:
+ندارد؛ نمونه اولیه در مخزن موجود است و با باز کردن demo/index.html در مرورگر اجرا می‌شود.
